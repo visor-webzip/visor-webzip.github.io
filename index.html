@@ -3,15 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="analytics-endpoint" content="https://bilateria.org/app/estadistica/visor-webzip/track.php">
-  <meta name="analytics-stats-url" content="https://bilateria.org/app/estadistica/visor-webzip/admin-stats.php">
-  <meta name="analytics-site-id" content="visor-webzip">
   <title data-i18n="page.title">Visor Web-ZIP</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&family=Spectral:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=47">
+  <link rel="stylesheet" href="styles.css?v=48">
 </head>
 <body>
 
@@ -523,6 +520,17 @@
       </div>
     </div>
 
+    <div class="modal" data-credits-modal hidden>
+      <div class="modal__overlay" data-credits-close></div>
+      <div class="modal__card" role="dialog" aria-modal="true" aria-labelledby="credits-title">
+        <div class="modal__header">
+          <h2 id="credits-title" data-i18n="credits.title">Créditos y licencias</h2>
+          <button class="modal__close" type="button" data-credits-close data-i18n-aria-label="common.close">×</button>
+        </div>
+        <div class="modal__content credits" data-i18n-html="credits.body"></div>
+      </div>
+    </div>
+
     <div class="modal" data-update-check-modal hidden>
       <div class="modal__overlay" data-update-check-close></div>
       <div class="modal__card modal__card--narrow" role="dialog" aria-modal="true" aria-labelledby="update-check-title">
@@ -691,9 +699,9 @@
     </div>
 
     <footer class="site-footer">
-      <a class="footer-link" href="https://bilateria.org" target="_blank" rel="noopener">(c) 2026 Juan Jose de Haro</a>
+      <a class="footer-link" href="https://bilateria.org" target="_blank" rel="noopener">(c) 2026 Juan José de Haro</a>
       <span class="footer-sep">·</span>
-      <span class="footer-link" data-app-version>v3.7.3</span>
+      <span class="footer-link" data-app-version>v3.7.4</span>
       <span class="footer-sep">·</span>
       <a class="footer-link" href="https://github.com/visor-webzip/visor-webzip.github.io" target="_blank" rel="noopener">
         <svg class="footer-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
@@ -706,12 +714,7 @@
       <span class="footer-sep">·</span>
       <a class="footer-link" href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener">AGPLv3</a>
       <span class="footer-sep">·</span>
-      <span class="footer-popover-wrap">
-        <a class="footer-link" href="#" data-privacy-open data-i18n="footer.analyticsLink" aria-expanded="false">Privacidad</a>
-        <span class="footer-popover" data-privacy-popover hidden>
-          <span class="footer-note footer-note--popover" data-i18n="footer.analyticsNotice">Esta aplicación recoge únicamente estadísticas de uso agregadas con un sistema propio para conocer su utilización y mejorar la herramienta. No se almacenan direcciones IP ni se usan cookies de analítica para los visitantes.</span>
-        </span>
-      </span>
+      <a class="footer-link" href="#" data-credits-open data-i18n="footer.credits">Créditos</a>
     </footer>
   </main>
   <div class="global-toast" data-global-toast hidden></div>
@@ -729,7 +732,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/fflate@0.8.2/umd/index.js"></script>
   <script src="config.js"></script>
-		  <script src="i18n.js?v=47"></script>
+		  <script src="i18n.js?v=48"></script>
 	  <script src="restrictions.js?v=8"></script>
 	  <script src="ui.js?v=2"></script>
 	  <script src="downloads.js?v=3"></script>
@@ -740,6 +743,6 @@
 		  <script src="restriction-ui.js?v=16"></script>
 			  <script src="share.js?v=4"></script>
 	  <script src="nav.js?v=3"></script>
-			  <script src="app.js?v=96"></script>
+			  <script src="app.js?v=97"></script>
  </body>
  </html>

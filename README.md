@@ -2,7 +2,7 @@
 
 ![Release](https://img.shields.io/github/v/release/visor-webzip/visor-webzip.github.io?label=version&sort=semver)
 
-Versión actual: v3.7.3
+Versión actual: v3.7.4
 
 Este proyecto permite mostrar contenidos web (eXeLearning, recursos IA, webs interactivas, etc.) empaquetados en un ZIP, sin tener que publicar en un hosting tradicional.
 
@@ -83,18 +83,25 @@ Enlaces:
 - El visor incluye ajustes de visibilidad por fechas (inicio/fin) y permisos durante el acceso (compartir, insertar y descargar).
 - El gestor de recursos permite revisar materiales guardados localmente, comprobar actualizaciones y forzar recarga del ZIP cuando haya cambios en la nube.
 
-## Estadisticas de visitas
+## Servicios externos
 
-El proyecto puede integrarse con un contador propio en IONOS:
+El visor no recoge datos personales ni estadísticas de uso. Se comunica con estos servicios:
 
-- resumen visible en el pie
-- panel privado por aplicacion
-- almacenamiento sin cookies ni IP
-- top referrers, origenes y campanas UTM
+| Servicio | Cuándo | Qué recibe |
+|---|---|---|
+| Servidor donde está el ZIP (Drive, GitHub, Dropbox, Nextcloud…) | Al abrir un recurso | La petición de descarga |
+| `corsproxy.io` y, si falla, `cors.eu.org` | Si el servidor del ZIP no permite la descarga directa desde el navegador | La dirección del ZIP |
+| Google Apps Script del autor (`gas/Code.js`) | Si fallan la descarga directa y los proxys anteriores; siempre con Box; para comprobar si hay versiones nuevas; para resolver los enlaces cortos antiguos (`?key=`) | La dirección del ZIP |
+| Google Fonts | Al abrir la página | La petición de las tipografías |
+| jsDelivr | Al abrir la página (fflate) y en los visores de documentos y de H5P | La petición de las bibliotecas |
+| unpkg | En el visor de documentos (PDF) y en el de carpetas | La petición de las bibliotecas |
+| `api.h5p.org` | Si un paquete H5P no incluye alguna de sus bibliotecas | El nombre de la biblioteca |
 
-Backend base de esta app:
+El motivo de cada decisión está en [`docs/adr/`](docs/adr/).
 
-- `analytics/visor-webzip/track.php`
-- `analytics/visor-webzip/admin-stats.php`
-- `analytics/visor-webzip/lib.php`
-- `analytics/visor-webzip/config.sample.php`
+## Licencia, créditos y uso de IA
+
+- Autoría: Juan José de Haro. Código con licencia [GNU AGPL v3](LICENSE).
+- Uso de IA: creado con ayuda de inteligencia artificial, en el [nivel 4 del MIAE (cocreación)](https://jjdeharo.github.io/miae/es/?nivel=4). El autor ha dirigido el desarrollo, ha decidido las funciones y la interfaz, y ha probado cada versión con recursos reales en distintos navegadores antes de publicarla.
+- Componentes de terceros: se detallan en la ventana «Créditos» del pie de la aplicación.
+- Archivos de ejemplo: autoría y licencia en [`ejemplos/README.md`](ejemplos/README.md).

@@ -116,8 +116,6 @@
   var updateCheckProgress = document.querySelector('[data-update-check-progress]');
   var updateCheckBarWrap = document.querySelector('[data-update-check-bar-wrap]');
   var updateCheckBar = document.querySelector('[data-update-check-bar]');
-  var privacyOpen = document.querySelector('[data-privacy-open]');
-  var privacyPopover = document.querySelector('[data-privacy-popover]');
   var restrictionToggle = document.querySelector('[data-restrict-toggle]');
   var restrictionToggleProxy = document.querySelector('[data-restrict-toggle-proxy]');
   var restrictionEditButton = document.querySelector('[data-restrict-edit-button]');
@@ -358,133 +356,12 @@
   var MANAGER_SORT_DIR_KEY = 'visor-manager-sort-dir';
   var MANAGER_SORT_DEFAULT = 'date';
   var MANAGER_SORT_DIR_DEFAULT = 'desc';
-  var ANALYTICS_FALLBACK_ENDPOINT = 'https://bilateria.org/app/estadistica/visor-webzip/track.php';
-  var ANALYTICS_FALLBACK_STATS_URL = 'https://bilateria.org/app/estadistica/visor-webzip/admin-stats.php';
-  var ANALYTICS_VISIT_COOLDOWN_MS = 30 * 60 * 1000;
 
   var SERVICE_INFO = {
     default: {
       placeholderKey: 'service.otherPlaceholder'
     }
   };
-
-  function getMetaContent(name) {
-    var node = document.querySelector('meta[name="' + name + '"]');
-    if (!node) return '';
-    return String(node.getAttribute('content') || '').trim();
-  }
-
-  function getAnalyticsConfig() {
-    return {
-      endpoint: getMetaContent('analytics-endpoint') || ANALYTICS_FALLBACK_ENDPOINT,
-      statsUrl: getMetaContent('analytics-stats-url') || ANALYTICS_FALLBACK_STATS_URL,
-      siteId: getMetaContent('analytics-site-id') || 'visor-webzip'
-    };
-  }
-
-  function getAnalyticsVisitStorageKey(siteId) {
-    return 'analytics:last-visit:' + siteId;
-  }
-
-  function shouldCountAnalyticsVisit(siteId) {
-    try {
-      var rawValue = window.localStorage.getItem(getAnalyticsVisitStorageKey(siteId)) || '';
-      var lastVisit = parseInt(rawValue, 10);
-      if (!isNaN(lastVisit) && Date.now() - lastVisit < ANALYTICS_VISIT_COOLDOWN_MS) return false;
-    } catch (err) {
-      return true;
-    }
-    return true;
-  }
-
-  function rememberAnalyticsVisit(siteId) {
-    try {
-      window.localStorage.setItem(getAnalyticsVisitStorageKey(siteId), String(Date.now()));
-    } catch (err) {}
-  }
-
-  function shouldTrackAnalytics() {
-    var protocol = String(window.location.protocol || '');
-    var host = String(window.location.hostname || '').toLowerCase();
-    if (protocol !== 'http:' && protocol !== 'https:') return false;
-    if (host === 'localhost' || host === '127.0.0.1' || host === '::1') return false;
-    if (/\.local$/.test(host)) return false;
-    return true;
-  }
-
-  function loadAnalyticsSummary() {
-    if (!shouldTrackAnalytics()) return;
-    var cfg = getAnalyticsConfig();
-    if (!cfg.endpoint) return;
-
-    var callbackName = '__visorAnalyticsCallback_' + String(new Date().getTime()) + '_' + String(Math.floor(Math.random() * 100000));
-    var pageParams = new URLSearchParams(window.location.search || '');
-    var query = new URLSearchParams();
-    var script = document.createElement('script');
-    var settled = false;
-    var timeoutId = 0;
-    var shouldCountVisit = shouldCountAnalyticsVisit(cfg.siteId);
-
-    function cleanupAnalytics() {
-      if (settled) return;
-      settled = true;
-      if (timeoutId) window.clearTimeout(timeoutId);
-      try { delete window[callbackName]; } catch (err) { window[callbackName] = null; }
-      if (script && script.parentNode) {
-        script.parentNode.removeChild(script);
-      }
-    }
-
-    query.set('site', cfg.siteId);
-    query.set('callback', callbackName);
-    query.set('page_url', window.location.href);
-    query.set('referrer', document.referrer || '');
-    if (!shouldCountVisit) query.set('summary_only', '1');
-
-    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'].forEach(function (key) {
-      var value = String(pageParams.get(key) || '').trim();
-      if (value) {
-        query.set(key, value);
-      }
-    });
-
-    window[callbackName] = function (payload) {
-      try {
-        if (shouldCountVisit && payload && payload.ok) rememberAnalyticsVisit(cfg.siteId);
-      } finally {
-        cleanupAnalytics();
-      }
-    };
-
-    script.async = true;
-    script.src = cfg.endpoint + (cfg.endpoint.indexOf('?') === -1 ? '?' : '&') + query.toString();
-    script.onerror = function () {
-      cleanupAnalytics();
-    };
-    timeoutId = window.setTimeout(cleanupAnalytics, 4000);
-    document.head.appendChild(script);
-  }
-
-  function scheduleAnalyticsLoad() {
-    if (!shouldTrackAnalytics()) return;
-    var run = function () { window.setTimeout(loadAnalyticsSummary, 0); };
-    // Un <script async> inyectado antes de que se dispare «load» retrasa ese
-    // evento hasta que la peticion termina. Si el servidor de estadisticas se
-    // cuelga, «load» no llegaria a dispararse nunca. Por eso se espera siempre
-    // a «load» antes de programar nada.
-    var programar = function () {
-      if (typeof window.requestIdleCallback === 'function') {
-        window.requestIdleCallback(run, { timeout: 2500 });
-      } else {
-        window.setTimeout(run, 0);
-      }
-    };
-    if (document.readyState === 'complete') {
-      programar();
-      return;
-    }
-    window.addEventListener('load', programar, { once: true });
-  }
 
   function normalizeLang(lang) {
     if (!lang) return 'es';
@@ -3922,22 +3799,6 @@
     updateCheckModal.setAttribute('hidden', '');
   }
 
-  function closePrivacyPopover() {
-    if (!privacyPopover) return;
-    privacyPopover.setAttribute('hidden', '');
-    if (privacyOpen) {
-      privacyOpen.setAttribute('aria-expanded', 'false');
-    }
-  }
-
-  function openPrivacyPopover() {
-    if (!privacyPopover) return;
-    privacyPopover.removeAttribute('hidden');
-    if (privacyOpen) {
-      privacyOpen.setAttribute('aria-expanded', 'true');
-    }
-  }
-
   function setUpdateCheckStatus(text) {
     if (updateCheckStatus) {
       updateCheckStatus.textContent = text;
@@ -6450,36 +6311,25 @@
       }
     });
   }
-  if (privacyOpen && privacyPopover) {
-    privacyOpen.addEventListener('click', function (event) {
+  var creditsOpen = document.querySelector('[data-credits-open]');
+  var creditsModal = document.querySelector('[data-credits-modal]');
+  if (creditsOpen && creditsModal) {
+    var closeCreditsModal = function () {
+      if (creditsModal.hasAttribute('hidden')) return;
+      creditsModal.setAttribute('hidden', '');
+      creditsOpen.focus();
+    };
+    creditsOpen.addEventListener('click', function (event) {
       event.preventDefault();
-      if (privacyPopover.hasAttribute('hidden')) {
-        openPrivacyPopover();
-      } else {
-        closePrivacyPopover();
-      }
+      creditsModal.removeAttribute('hidden');
+      var closeButton = creditsModal.querySelector('.modal__close');
+      if (closeButton) closeButton.focus();
+    });
+    creditsModal.querySelectorAll('[data-credits-close]').forEach(function (node) {
+      node.addEventListener('click', closeCreditsModal);
     });
     document.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape' && !privacyPopover.hasAttribute('hidden')) {
-        closePrivacyPopover();
-      }
-    });
-    document.addEventListener('click', function (event) {
-      if (privacyPopover.hasAttribute('hidden')) return;
-      var target = event.target;
-      if (privacyOpen.contains(target) || privacyPopover.contains(target)) return;
-      closePrivacyPopover();
-    });
-    document.addEventListener('focusin', function (event) {
-      if (privacyPopover.hasAttribute('hidden')) return;
-      var target = event.target;
-      if (privacyOpen.contains(target) || privacyPopover.contains(target)) return;
-      closePrivacyPopover();
-    });
-    window.addEventListener('resize', function () {
-      if (!privacyPopover.hasAttribute('hidden')) {
-        closePrivacyPopover();
-      }
+      if (event.key === 'Escape') closeCreditsModal();
     });
   }
 
@@ -6973,7 +6823,6 @@
   applyThemeMode(getInitialThemeMode(), { persist: false });
   setLanguage(getInitialLang());
   updateServiceInfo();
-  scheduleAnalyticsLoad();
   updateRestrictZipAccordionState();
   syncZipperTabVisibility();
   var goTabButtons = document.querySelectorAll('[data-go-tab]');
