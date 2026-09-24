@@ -4,7 +4,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-**Visor Web-ZIP** (v3.2.3) lets teachers share web content (eXeLearning, H5P, SCORM, interactive webs, folders, PDFs…) packed in a ZIP, without a traditional hosting. A Google Apps Script backend acts as a proxy; the GitHub Pages frontend downloads the ZIP, stores files in IndexedDB, and serves them via Service Worker.
+**Visor Web-ZIP** (current version in `version.json`) lets teachers share web content (eXeLearning, H5P, SCORM, interactive webs, folders, PDFs…) packed in a ZIP, without a traditional hosting. The GitHub Pages frontend downloads the ZIP (directly, via public CORS proxies or, as a last resort, via a Google Apps Script proxy), stores files in IndexedDB, and serves them via Service Worker.
+
+The app has no analytics or tracking (see `docs/adr/0002-sin-estadisticas.md`); do not add any. Every external service it contacts is listed in the README ("Servicios externos") and in the help FAQ: keep both in sync with the code. Third-party credits live in `i18n.js` (`CREDITS_ROWS`, shown in the "Créditos" window) and example-file credits in `ejemplos/README.md`.
 
 ## Development Commands
 
@@ -37,7 +39,7 @@ Scripts are loaded in order via `<script>` tags at the bottom of `index.html`. L
 | File | Purpose |
 |------|---------|
 | `config.js` | `GAS_WEBAPP_URL` — only place for the backend URL |
-| `i18n.js` | `window.I18N` — all UI strings for 6 languages (es, ca, gl, eu, en, de) |
+| `i18n.js` | `window.I18N` — all UI strings for 9 languages (es, ca, gl, eu, en, de, it, fr, pt) |
 | `restrictions.js` | Date/time access restriction logic; `window.Restrictions` |
 | `ui.js` | Shared UI helpers |
 | `downloads.js` | ZIP download logic (single + chunked with fallback) |
@@ -72,7 +74,8 @@ DB name: `visor-web-sites`. Two object stores:
 - 2-space indentation in JS, CSS, and HTML.
 - All modules are IIFEs exposing a single global (e.g. `window.Storage`, `window.I18N`, `window.Restrictions`).
 - Keep all configuration in `config.js` only; never hard-code URLs elsewhere.
-- All user-visible strings belong in `i18n.js` for all 6 languages.
+- All user-visible strings belong in `i18n.js` for all 9 languages.
+- Record the reason for significant decisions as an ADR in `docs/adr/` (in Spanish), and update existing ADRs when what they describe changes.
 
 ## Versioning
 

@@ -22,6 +22,9 @@
   --accent: #2563eb;
   --accent-strong: #1d4ed8;
   --accent-wash: #eff6ff;
+  /* Fondo de los botones principales: con texto blanco necesita un azul oscuro también en tema oscuro. */
+  --button-bg: #2563eb;
+  --button-bg-hover: #1d4ed8;
   --shadow: 0 18px 45px rgba(15, 23, 42, 0.08);
   --shadow-sm: 0 10px 26px rgba(15, 23, 42, 0.06);
 }
@@ -39,6 +42,8 @@
   --accent: #60a5fa;
   --accent-strong: #93c5fd;
   --accent-wash: #1a2d52;
+  --button-bg: #2563eb;
+  --button-bg-hover: #1d4ed8;
   --shadow: 0 18px 45px rgba(2, 6, 23, 0.55);
   --shadow-sm: 0 10px 26px rgba(2, 6, 23, 0.45);
 }
@@ -909,7 +914,7 @@ form button {
 
 .output-row.publish-link-result .output-group > .step-note {
   font-size: 0.96rem;
-  color: #5f7a6d;
+  color: #4d6659;
   line-height: 1.4;
 }
 
@@ -946,7 +951,7 @@ button {
   padding: 10px 16px;
   border-radius: 999px;
   border: none;
-  background: var(--accent);
+  background: var(--button-bg);
   color: #fff;
   font-weight: 600;
   cursor: pointer;
@@ -964,7 +969,7 @@ button {
 }
 
 button:not(.ghost-button):not(.tab-button):not(.publish-choice-card):not(.icon-button):not(.help-pill):not(.info-dot):not(.modal__close):not(.manager-sort-dir):not(.card-lock):hover {
-  background: var(--accent-strong);
+  background: var(--button-bg-hover);
 }
 
 button:not(.ghost-button):not(.tab-button):not(.publish-choice-card):not(.icon-button):not(.help-pill):not(.info-dot):not(.modal__close):not(.manager-sort-dir):not(.card-lock):active {
@@ -1105,6 +1110,13 @@ textarea:focus-visible {
   z-index: 2;
 }
 
+.tabs-list {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
 .tabs-utility {
   display: flex;
   align-items: center;
@@ -1123,7 +1135,7 @@ textarea:focus-visible {
   border-radius: 999px;
   border: 1px solid transparent;
   background: transparent;
-  color: #64748b;
+  color: #475569;
   font-weight: 600;
   cursor: pointer;
   box-shadow: none;
@@ -1265,6 +1277,11 @@ textarea:focus-visible {
     text-align: left;
     line-height: 1.2;
     white-space: normal;
+  }
+
+  .tabs-list {
+    flex-wrap: wrap;
+    gap: 10px;
   }
 
   .tabs-secondary {
@@ -3673,7 +3690,7 @@ textarea:focus-visible {
 [data-tab-panel="manager"] .manager-subtitle {
   font-size: 0.98rem;
   line-height: 1.4;
-  color: #667a93;
+  color: var(--ink-muted);
 }
 
 [data-tab-panel="manager"] [data-manager-settings-open] {
@@ -3735,7 +3752,7 @@ textarea:focus-visible {
 
 [data-tab-panel="manager"] .manager-item__meta {
   font-size: 0.84rem;
-  color: #71839a;
+  color: var(--ink-muted);
 }
 
 [data-tab-panel="manager"] .manager-badge {
@@ -4784,6 +4801,10 @@ body[data-loading="true"][data-loading-mode="overlay"] .loading-screen {
   .tabs {
     gap: 10px;
     padding: 6px 10px;
+  }
+
+  .tabs-list {
+    gap: 10px;
   }
 
   .tabs-secondary {

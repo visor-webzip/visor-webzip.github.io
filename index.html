@@ -8,11 +8,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&family=Spectral:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=48">
+  <link rel="stylesheet" href="styles.css?v=49">
 </head>
 <body>
 
-  <div class="loading-screen" data-loading hidden>
+  <div class="loading-screen" data-loading role="status" aria-live="polite" hidden>
     <div class="loading-card">
       <div class="loading-title" data-i18n="loading.title">Cargando material</div>
       <div class="loading-message" data-loading-message data-i18n="loading.message" data-i18n-dynamic>Preparando...</div>
@@ -74,67 +74,69 @@
     </header>
 
     <div class="tabs-shell">
-      <div class="tabs" role="tablist" aria-label="Secciones" data-i18n-aria-label="tabs.label">
-        <button
-          id="tab-home"
-          class="tab-button is-active"
-          type="button"
-          role="tab"
-          aria-selected="true"
-          aria-controls="panel-publish"
-          tabindex="0"
-          data-tab="home"
-        >
-          <span class="tab-button__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
-              <path d="M3 11l9-7 9 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M5 10v10h5v-6h4v6h5V10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </span>
-          <span class="tab-button__label" data-i18n="tab.home">Inicio</span>
-        </button>
-        <button
-          id="tab-zipper"
-          class="tab-button"
-          type="button"
-          role="tab"
-          aria-selected="false"
-          aria-controls="panel-publish"
-          tabindex="-1"
-          data-tab="zipper"
-          hidden
-        >
-          <span class="tab-button__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
-              <path d="M12 3v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="m7 10 5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M5 21h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </span>
-          <span class="tab-button__label" data-i18n="tab.downloadZip">Opciones y descargas</span>
-        </button>
-        <button
-          id="tab-manager"
-          class="tab-button"
-          type="button"
-          role="tab"
-          aria-selected="false"
-          aria-controls="panel-manager"
-          tabindex="-1"
-          data-tab="manager"
-        >
-          <span class="tab-button__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
-              <path d="M8 6h13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M8 12h13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M8 18h13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              <circle cx="4" cy="6" r="1.5" fill="currentColor"/>
-              <circle cx="4" cy="12" r="1.5" fill="currentColor"/>
-              <circle cx="4" cy="18" r="1.5" fill="currentColor"/>
-            </svg>
-          </span>
-          <span class="tab-button__label" data-i18n="tab.manager">Gestor de recursos</span>
-        </button>
+      <div class="tabs">
+        <div class="tabs-list" role="tablist" aria-owns="tab-help" aria-label="Secciones" data-i18n-aria-label="tabs.label">
+          <button
+            id="tab-home"
+            class="tab-button is-active"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            aria-controls="panel-publish"
+            tabindex="0"
+            data-tab="home"
+          >
+            <span class="tab-button__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+                <path d="M3 11l9-7 9 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M5 10v10h5v-6h4v6h5V10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <span class="tab-button__label" data-i18n="tab.home">Inicio</span>
+          </button>
+          <button
+            id="tab-zipper"
+            class="tab-button"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-publish"
+            tabindex="-1"
+            data-tab="zipper"
+            hidden
+          >
+            <span class="tab-button__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+                <path d="M12 3v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="m7 10 5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M5 21h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <span class="tab-button__label" data-i18n="tab.downloadZip">Opciones y descargas</span>
+          </button>
+          <button
+            id="tab-manager"
+            class="tab-button"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-manager"
+            tabindex="-1"
+            data-tab="manager"
+          >
+            <span class="tab-button__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+                <path d="M8 6h13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M8 12h13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M8 18h13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="4" cy="6" r="1.5" fill="currentColor"/>
+                <circle cx="4" cy="12" r="1.5" fill="currentColor"/>
+                <circle cx="4" cy="18" r="1.5" fill="currentColor"/>
+              </svg>
+            </span>
+            <span class="tab-button__label" data-i18n="tab.manager">Gestor de recursos</span>
+          </button>
+        </div>
         <div class="tabs-secondary">
           <button
             id="tab-help"
@@ -180,14 +182,14 @@
       <div class="publish">
         <div class="manager-card" data-publish-choice>
           <div class="publish-intro-grid" aria-label="Opciones principales">
-            <article class="publish-intro-card publish-intro-card--upload" data-publish-route-card="a" tabindex="0" role="button" aria-label="Opción A">
+            <div class="publish-intro-card publish-intro-card--upload" data-publish-route-card="a" tabindex="0" role="button" aria-label="Opción A" data-i18n-aria-label="publish.quick.optionALabel">
               <span class="publish-intro-card__eyebrow" data-i18n="publish.quick.optionALabel">Opción A</span>
               <p class="publish-intro-card__text" data-i18n="publish.quick.optionAText">Si tu recurso está en archivos, carpetas o código HTML, o si necesitas aplicar fechas u otras restricciones, utiliza esta opción.</p>
-            </article>
-            <article class="publish-intro-card publish-intro-card--link" data-publish-route-card="b" tabindex="0" role="button" aria-label="Opción B">
+            </div>
+            <div class="publish-intro-card publish-intro-card--link" data-publish-route-card="b" tabindex="0" role="button" aria-label="Opción B" data-i18n-aria-label="publish.quick.optionBLabel">
               <span class="publish-intro-card__eyebrow" data-i18n="publish.quick.optionBLabel">Opción B</span>
               <p class="publish-intro-card__text" data-i18n="publish.quick.optionBText">Si ya tienes un ZIP, ELPX o H5P con enlace público y no necesitas modificarlo, pega la dirección directamente en Crear enlace.</p>
-            </article>
+            </div>
           </div>
 
           <div class="publish-choice-columns">
@@ -195,7 +197,7 @@
               <section class="publish-choice-card publish-choice-card--link publish-choice-card--upload">
               <div class="publish-quick-actions" role="group" aria-label="Acciones rápidas">
                 <div class="publish-quick-card">
-                  <h3 class="publish-quick-card__title" data-i18n="publish.quick.files.title">Cargar archivos o carpetas</h3>
+                  <h2 class="publish-quick-card__title" data-i18n="publish.quick.files.title">Cargar archivos o carpetas</h2>
                   <div class="dropzone dropzone--quick" data-quick-dropzone>
                     <div class="dropzone__title" data-quick-drop-title data-i18n="publish.quick.files.dropTitle">Arrastra aquí la carpeta o los archivos</div>
                     <div class="dropzone__feedback" data-quick-drop-feedback hidden>
@@ -215,7 +217,7 @@
                   </div>
                 </div>
                 <div class="publish-quick-card">
-                  <h3 class="publish-quick-card__title" data-i18n="publish.quick.html.title">¿Tienes código HTML? Pégalo aquí</h3>
+                  <h2 class="publish-quick-card__title" data-i18n="publish.quick.html.title">¿Tienes código HTML? Pégalo aquí</h2>
                   <textarea class="html-zip-textarea publish-quick-html" data-quick-html-input data-i18n-placeholder="publish.quick.html.placeholder" placeholder="&lt;!doctype html&gt;..."></textarea>
                 </div>
               </div>
@@ -291,7 +293,7 @@
             <div class="publish-resource-panel">
               <section class="publish-panel-section publish-panel-section--config" aria-labelledby="resource-config-title">
                 <div class="publish-panel-heading">
-                  <h3 id="resource-config-title" class="publish-panel-heading__title" data-i18n="zipper.panel.configTitle">Configuración del recurso</h3>
+                  <h2 id="resource-config-title" class="publish-panel-heading__title" data-i18n="zipper.panel.configTitle">Configuración del recurso</h2>
                 </div>
                 <div class="publish-config-stack">
                   <div class="publish-config-row publish-config-row--title">
@@ -322,7 +324,7 @@
               </section>
               <section class="publish-panel-section publish-panel-section--state" aria-labelledby="resource-state-title" data-resource-state-panel hidden>
                 <div class="publish-panel-heading publish-panel-heading--state">
-                  <h3 id="resource-state-title" class="publish-panel-heading__title" data-i18n="zipper.panel.stateTitle">Estado del recurso</h3>
+                  <h2 id="resource-state-title" class="publish-panel-heading__title" data-i18n="zipper.panel.stateTitle">Estado del recurso</h2>
                   <div class="resource-state-badge" data-resource-state-badge>Recurso disponible</div>
                 </div>
                 <p class="resource-state-summary" data-resource-state-summary>El recurso puede abrirse en este momento.</p>
@@ -359,7 +361,7 @@
               </section>
               <section class="publish-panel-section publish-panel-section--actions" aria-labelledby="resource-actions-title">
                 <div class="publish-panel-heading">
-                  <h3 id="resource-actions-title" class="publish-panel-heading__title" data-i18n="zipper.panel.actionsTitle">Acciones</h3>
+                  <h2 id="resource-actions-title" class="publish-panel-heading__title" data-i18n="zipper.panel.actionsTitle">Acciones</h2>
                 </div>
                 <div class="publish-actions-row">
                   <button class="ghost-button" type="button" data-preview-resource data-i18n="zipper.help.previewAction" data-i18n-title="zipper.help.previewApplyRestrictionsNote">Previsualizar</button>
@@ -438,8 +440,8 @@
         </div>
         <div class="manager-toolbar">
           <div class="manager-toolbar__left">
-            <span class="stat-label" data-i18n="manager.sort.label">Ordenar por</span>
-            <select class="manager-sort" data-manager-sort>
+            <label class="stat-label" for="manager-sort-select" data-i18n="manager.sort.label">Ordenar por</label>
+            <select id="manager-sort-select" class="manager-sort" data-manager-sort>
               <option value="title" data-i18n="manager.sort.title">Título</option>
               <option value="date" data-i18n="manager.sort.date">Fecha</option>
               <option value="start" data-i18n="manager.sort.start">Inicio</option>
@@ -476,7 +478,6 @@
               </div>
               </section>
             </div>
-          </div>
 
     <div class="modal" data-manager-settings-modal hidden>
       <div class="modal__overlay" data-manager-settings-close></div>
@@ -701,7 +702,7 @@
     <footer class="site-footer">
       <a class="footer-link" href="https://bilateria.org" target="_blank" rel="noopener">(c) 2026 Juan José de Haro</a>
       <span class="footer-sep">·</span>
-      <span class="footer-link" data-app-version>v3.7.4</span>
+      <span class="footer-link" data-app-version>v3.7.5</span>
       <span class="footer-sep">·</span>
       <a class="footer-link" href="https://github.com/visor-webzip/visor-webzip.github.io" target="_blank" rel="noopener">
         <svg class="footer-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
@@ -717,7 +718,7 @@
       <a class="footer-link" href="#" data-credits-open data-i18n="footer.credits">Créditos</a>
     </footer>
   </main>
-  <div class="global-toast" data-global-toast hidden></div>
+  <div class="global-toast" data-global-toast role="status" aria-live="polite" hidden></div>
 
   <div class="embed-shell" data-embed-shell hidden>
     <iframe class="embed-frame" data-embed-frame title="Contenido" allow="fullscreen"></iframe>

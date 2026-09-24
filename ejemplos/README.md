@@ -16,7 +16,6 @@ Contenido de `visor_documentos.zip` y `visor_archivos.zip`:
 |---|---|---|
 | `pdf/MRCDD_GTTA_2022.pdf`: *Marco de Referencia de la Competencia Digital Docente* (2022) | Ministerio de Educación y Formación Profesional y administraciones educativas de las comunidades autónomas | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es) |
 | `pdf/Guia-IA-per-a-docents.pdf`: *Inteligencia Artificial para la Docencia en Comunicación* (2025), [doi:10.7203/PUV-OA-9788491338192](https://doi.org/10.7203/PUV-OA-9788491338192) | Lorena Cano-Orón, Irene Liberia-Vayá y Amparo López-Meri | [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es) |
-| `docx/conceptos-y-razonamientos-de-la-geometria-analitica-2o-bachillerato.docx` | Carmelo García | No consta en el documento |
-| `markdown/modelos_biologia.md` y `texto/evolucion_digital_biologia.txt` | Proyecto Visor Web-ZIP | La del repositorio |
+| `docx/geometria-analitica-espacio-2o-bachillerato.docx`, `markdown/modelos_biologia.md` y `texto/evolucion_digital_biologia.txt` | Proyecto Visor Web-ZIP | La del repositorio |
 
-Los archivos `__vwz_*` los genera el propio visor.
+Los archivos `__vwz_*` los genera el propio visor. Los dos ZIP se crean con la opción A del visor a partir de la misma carpeta `Ejemplo/`; el de archivos marca «Forzar visor de carpetas».
