@@ -1,7 +1,6 @@
-# ADR 0002. Sin estadísticas de uso
+# 2. El visor no recoge estadísticas de uso
 
-- Estado: aceptada
-- Fecha: 24-09-2026 (versión 3.7.4)
+Fecha: 2026-09-24 · Estado: aceptado
 
 ## Contexto
 
@@ -11,7 +10,11 @@ La evaluación con la rúbrica VCER de la guía «Vibe coding responsable» punt
 
 ## Decisión
 
-Se retira toda la analítica: el código de `app.js`, las etiquetas `meta` de `index.html`, el aviso de privacidad del pie y la carpeta `analytics/`. En el pie, el enlace «Privacidad» se sustituye por «Créditos». La respuesta sobre privacidad de la ayuda describe ahora las comunicaciones reales del visor.
+En la versión 3.7.4 se retira toda la analítica: el código de `app.js`, las etiquetas `meta` de `index.html`, el aviso de privacidad del pie y la carpeta `analytics/`. En el pie, el enlace «Privacidad» se sustituye por «Créditos». La respuesta sobre privacidad de la ayuda describe ahora las comunicaciones reales del visor.
+
+## Alternativas descartadas
+
+- **Mantener el contador propio con el aviso de privacidad.** Aunque no usaba cookies ni guardaba la IP, seguía enviando la dirección de la página y la de procedencia, y la rúbrica VCER puntúa con 0 cualquier analítica.
 
 ## Consecuencias
 
