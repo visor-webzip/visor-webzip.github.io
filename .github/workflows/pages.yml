@@ -17,11 +17,11 @@ concurrency:
   group: pages
   cancel-in-progress: true
 
+# Dos trabajos: si se sube el paquete y se publica en el mismo, a veces GitHub todavía no
+# encuentra el paquete recién subido y la publicación falla con «No artifacts named
+# "github-pages" were found» (actions/deploy-pages#451). Separados, no pasa.
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -35,6 +35,13 @@ jobs:
         with:
           path: .
 
+  deploy:
+    needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
